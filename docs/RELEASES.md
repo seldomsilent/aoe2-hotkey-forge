@@ -1,5 +1,11 @@
 # Release notes
 
+## December 16, 2026 — A skip counts once, and old timers can no longer replace your question
+
+*For everyone who practises in Hotkey Forge. Pull request: HF-FORGE-1.*
+
+Pressing Skip twice quickly used to count two attempts and queue two new cards, and changing the category right after an answer could let an older queued card replace the new question. Skip now counts once and locks the card, exactly one new card follows, and any card queued from an earlier question is cancelled whenever the question changes.
+
 ## December 16, 2026 — All 93 actions can now count toward Keys Mastered
 
 *For everyone who practises in Hotkey Forge. Pull request: HF-FORGE-1 (see the repository's pull request list).*
