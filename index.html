@@ -213,11 +213,18 @@ footer a:hover{color:var(--gold-bright)}
   nav.tabs button{padding:8px 11px;font-size:12px}
   .brand small{display:none}
   .statstrip{grid-template-columns:repeat(3,1fr)}
-  .key{width:30px;height:34px;font-size:11px}
-  .key.wide{width:44px}.key.xwide{width:78px}
+  /* on-screen keyboard: keys share the row instead of having a fixed width, so no row is wider than the screen */
+  .kbd{margin-left:-22px;margin-right:-22px;padding:12px 2px;border-left-width:0;border-right-width:0;border-radius:0}
+  .kbd::before{display:none}
+  .kbd .row{width:100%;gap:3px}
+  .key{flex:1 1 0;min-width:0;width:auto;max-width:30px;height:40px;font-size:11px}
+  .key.wide{flex-grow:1.5;max-width:44px}.key.xwide{flex-grow:3.5;max-width:78px}
   .rankchip .sub{display:none}
   .toolbtn span.lbl{display:none}
   .mrow .name{width:110px}
+}
+@media(max-width:400px){
+  .kbd .row{gap:2px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.05ms!important}}
 </style>
