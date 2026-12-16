@@ -78,15 +78,25 @@ test('keys stay at least as tall as before and never grow past the old width', (
 test('narrow screens: the header wraps and no longer hangs outside the screen', () => {
   const m760 = block('max-width:760px');
   const m600 = block('max-width:600px');
-  assert.match(rule(m760, 'header.bar'), /margin:0 0 8px/);
+  assert.match(rule(m760, 'header.bar'), /padding:14px 22px/);
   assert.match(rule(m600, 'header.bar'), /flex-wrap:wrap/);
   assert.match(rule(m600, 'nav.tabs'), /flex:1 1 100%/);
   assert.match(rule(m600, '.rankchip .lbl'), /white-space:nowrap/);
   assert.match(rule(block('max-width:400px'), '.dedication'), /flex-wrap:wrap/);
 });
 
-test('the desktop header keeps its own spacing above 760px', () => {
+test('the header never hangs outside the page at any width, and keeps its desktop look', () => {
   const base = css.replace(/@media[^{]*\{[\s\S]*?\}\s*\}/g, '');
-  assert.match(base, /header\.bar\{[^}]*margin:0 -22px 8px/);
-  assert.match(base, /header\.bar\{[^}]*padding:14px 22px/);
+  const hdr = base.match(/header\.bar\{([^}]*)\}/)[1];
+  // no negative side margin (it made the page 22px wider than the screen)
+  assert.doesNotMatch(hdr, /margin:[^;]*-\d/);
+  assert.match(hdr, /margin:0 0 8px/);
+  // zero side padding keeps the logo and rank chip exactly where they were
+  assert.match(hdr, /padding:14px 0[;}]/);
+});
+
+test('codex cards may shrink to a narrow screen instead of keeping a 310px minimum', () => {
+  const cards = rule(css, '.cards');
+  assert.match(cards, /minmax\(min\(310px,100%\),1fr\)/);
+  assert.doesNotMatch(cards, /minmax\(310px/);
 });
