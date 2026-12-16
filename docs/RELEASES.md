@@ -1,5 +1,11 @@
 # Release notes
 
+## December 16, 2026 — The on-screen keyboard and header fit a narrow phone
+
+*For everyone who practises in Hotkey Forge on a phone. Pull request 4.*
+
+On a narrow phone the on-screen keyboard was wider than the screen, so keys at the edges (the **1** key first, and at the narrowest widths **2**, **Q**, **P**, **-** and **=**) were cut off and could not be tapped. The keyboard now spans the screen width and its keys share each row, so every key is whole and tappable from 320 pixels wide, in portrait and landscape. Keys are slightly narrower than before on the narrowest phones (never under 24 pixels) and a little taller. The page header is fixed the same way: on a phone the rank badge, Sound button and the **Stats** tab were cut off, so the header now puts the logo, Sound and rank on one line and the tabs on a line below, and the page no longer scrolls sideways on any tab (the Codex cards now also shrink to a narrow screen, and on tablets and wide phones the page was also 22 pixels wider than the screen, which is gone). The header looks the same as before on larger screens. Nothing else changes: the keys, actions, scoring, saved progress and the layout on larger screens are the same.
+
 ## December 16, 2026 — Reset really resets a running drill
 
 *For everyone who practises in Hotkey Forge. Pull request 2.*

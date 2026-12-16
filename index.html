@@ -27,7 +27,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--i
 .vignette{position:fixed;inset:0;z-index:0;pointer-events:none;box-shadow:inset 0 0 320px 60px rgba(0,0,0,.7)}
 .wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 22px 90px}
 
-header.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;padding:14px 22px;margin:0 -22px 8px;backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(12,10,8,.92),rgba(12,10,8,.55));border-bottom:1px solid var(--stroke)}
+header.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;padding:14px 0;margin:0 0 8px;backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(12,10,8,.92),rgba(12,10,8,.55));border-bottom:1px solid var(--stroke)}
 .brand{display:flex;align-items:center;gap:11px;cursor:pointer;user-select:none}
 .brand .sigil{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:radial-gradient(circle at 30% 25%, #2a2012, #120d07);border:1px solid var(--stroke-strong);box-shadow:0 0 22px rgba(212,175,55,.25), inset 0 0 12px rgba(0,0,0,.6);font-size:20px}
 .brand h1{font-family:'Cinzel Decorative',serif;font-weight:900;font-size:19px;letter-spacing:.5px;margin:0;line-height:1;background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -155,7 +155,7 @@ nav.tabs button.active{color:#1a1408;background:linear-gradient(180deg,var(--gol
 .catblock h3 .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--stroke-strong),transparent)}
 .catblock h3 .cnt{font-family:'Inter';font-size:11px;color:var(--ink-faint);font-weight:600;letter-spacing:1px}
 .catblock h3 .tierbadge{font-family:'Inter';font-size:9px;font-weight:700;letter-spacing:1px;color:#1a1408;background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep));padding:3px 7px;border-radius:5px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:12px}
 .card{display:flex;gap:13px;align-items:center;padding:13px 15px;border-radius:14px;background:rgba(20,15,9,.55);border:1px solid var(--stroke);transition:.16s}
 .card:hover{border-color:var(--stroke-strong);transform:translateY(-2px);background:rgba(28,21,12,.7)}
 .card .body{flex:1;min-width:0}
@@ -210,14 +210,38 @@ footer a:hover{color:var(--gold-bright)}
 .shard{position:fixed;width:9px;height:9px;z-index:55;pointer-events:none;border-radius:2px}
 
 @media(max-width:760px){
+  header.bar{padding:14px 22px}
   nav.tabs button{padding:8px 11px;font-size:12px}
   .brand small{display:none}
   .statstrip{grid-template-columns:repeat(3,1fr)}
-  .key{width:30px;height:34px;font-size:11px}
-  .key.wide{width:44px}.key.xwide{width:78px}
+  /* on-screen keyboard: keys share the row instead of having a fixed width, so no row is wider than the screen */
+  .kbd{margin-left:-22px;margin-right:-22px;padding:12px 2px;border-left-width:0;border-right-width:0;border-radius:0}
+  .kbd::before{display:none}
+  .kbd .row{width:100%;gap:3px}
+  .key{flex:1 1 0;min-width:0;width:auto;max-width:30px;height:40px;font-size:11px}
+  .key.wide{flex-grow:1.5;max-width:44px}.key.xwide{flex-grow:3.5;max-width:78px}
   .rankchip .sub{display:none}
   .toolbtn span.lbl{display:none}
   .mrow .name{width:110px}
+}
+@media(max-width:600px){
+  /* header: brand, sound and rank on one line, the tabs on a line of their own, so nothing is cut off */
+  header.bar{flex-wrap:wrap;gap:8px 10px;padding:10px 14px}
+  .brand{order:1}.spacer{order:2}#soundBtn{order:3}#rankChip{order:4}
+  nav.tabs{order:5;flex:1 1 100%;margin-left:0;justify-content:center}
+  .brand .sigil{width:32px;height:32px}
+  .brand h1{font-size:16px;width:min-content;line-height:1.05}
+  .rankchip{padding:5px 10px 5px 8px;gap:7px}
+  .rankchip .lbl{font-size:11.5px;white-space:nowrap}
+}
+@media(max-width:400px){
+  .kbd .row{gap:2px}
+  header.bar{gap:8px 6px;padding:10px 10px}
+  .brand{gap:8px}
+  #soundBtn{padding:8px 9px}
+  .rankchip{padding:5px 8px 5px 6px;gap:5px}
+  .rankchip .ico{font-size:15px}
+  .dedication{max-width:100%;flex-wrap:wrap;justify-content:center;gap:4px 7px;padding:8px 12px;font-size:12px;letter-spacing:.2px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.05ms!important}}
 </style>
