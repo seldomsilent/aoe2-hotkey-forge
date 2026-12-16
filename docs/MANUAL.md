@@ -1,6 +1,6 @@
 # Hotkey Forge manual
 
-**Last updated:** October 5, 2026
+**Last updated:** December 16, 2026
 
 Hotkey Forge is a single-page Age of Empires II hotkey trainer. It runs in your browser and stores progress in that browser. It has no sign-in, server account or connection to the game. The built-in bindings are practice material; check your game's own hotkey configuration when they differ.
 
@@ -48,15 +48,15 @@ A card shows the action, its context (for example, which building or selection i
 2. Choose **Hint** to highlight the expected keys, or **Blind** to practise without those highlights.
 3. Select **Begin Drill**. Press the physical key with exactly the required Ctrl, Shift or Alt modifiers. On touch, toggle the displayed **Ctrl** or **Shift** key first, then tap the main key.
 4. Read the feedback. A correct answer records reaction time and advances. A wrong answer displays **The forge demands:** and the expected combination before advancing.
-5. Use **Skip** to move past a card. A skip counts as an unsuccessful attempt in accuracy and breaks the streak, but is excluded from the basic unlock window.
+5. Use **Skip** to move past a card. A skip counts once as an unsuccessful attempt in accuracy and breaks the streak, but is excluded from the basic unlock window. After a skip the card is locked, so pressing Skip again or answering during the pause does nothing, and exactly one new card follows.
 
-Changing category or scope while running draws a new question. Changing Hint/Blind changes the keyboard hints. Modifier toggles clear after a touch answer and when a new card is drawn.
+Changing category or scope while running draws a new question straight away; a card already queued from an earlier answer or skip is cancelled and cannot replace it. Changing Hint/Blind changes the keyboard hints. Modifier toggles clear after a touch answer and when a new card is drawn.
 
 ### Good to know
 
 Physical letters are interpreted by keyboard position (`KeyboardEvent.code`); Ctrl also accepts the Command/meta modifier. A browser or operating system may reserve a shortcut. Use the on-screen keyboard for available keys if a physical combination is intercepted. Some reference-only mouse/combined actions are not drill questions.
 
-There is no pause/stop button. **Switching tabs does not stop a running drill**: keyboard input outside the Codex search field can still answer the active card. Reload to end the session; saved lifetime progress remains. Time spent away from a card can affect its next reaction time.
+There is no pause/stop button. **Switching tabs does not stop a running drill**: keyboard input outside the Codex search field can still answer the active card. Reload to end the session (or use **Reset all progress**, which also ends it but clears progress); saved lifetime progress remains after a reload. Time spent away from a card can affect its next reaction time.
 
 ## 3. Unlock Full 100 and understand scoring
 
@@ -118,11 +118,13 @@ Stats shows the saved rank/XP, unlock status, **Total Drills**, overall **Accura
 
 ### How to read the record
 
-Compare accuracy and reaction time over repeated practice. Keys Mastered records a key/category/context after one correct answer; it is not a repeated-proficiency test. Its identity groups by main key, category and context, so it is not necessarily one unique record per Codex card.
+Compare accuracy and reaction time over repeated practice. **Keys Mastered** records an action after one correct answer; it is not a repeated-proficiency test. Every one of the 93 drillable actions has its own permanent id, so each counts separately and the meter can reach 93/93, even where two actions share a key (for example Select Barracks and Select all Barracks, or Research Bloodlines and Upgrade to Cavalier).
+
+Progress saved before this change counted shared-key actions as one. When the page first opens after the change, anything you had mastered under a shared key is credited to every action that shared it, so your Keys Mastered total can go up. Nothing you earned is removed. Your older record is left in the browser under its old storage name (`hotkeyForge.v2`) and is never changed; the page now saves under `hotkeyForge.v3`. An older copy of the page still reads the old record, but it does not see progress made afterwards.
 
 ### How to start over
 
-Select **Reset all progress** and read the confirmation. Confirming clears XP, ranks, unlocks, lifetime statistics and the basic mastery history, and returns the scope to Basic 35. Sound preference stays as it was. Cancellation keeps progress. There is no undo or built-in backup. Reset does not provide a pause control; reload as well if you want to end a running drill.
+Select **Reset all progress** and read the confirmation. Confirming clears XP, ranks, unlocks, lifetime statistics and the basic mastery history, and returns the scope to Basic 35. If a drill was running, reset also ends it: the card in play is cleared and you are back on the start screen (**Begin Drill**), and no answer after the reset counts. Sound preference stays as it was. Cancellation keeps progress and leaves any running drill alone. There is no undo or built-in backup. Reset clears the current record (`hotkeyForge.v3`); the older `hotkeyForge.v2` copy is left in the browser but is not read again.
 
 ## 6. Troubleshoot and maintain the app
 
@@ -134,6 +136,7 @@ Select **Reset all progress** and read the confirmation. Confirming clears XP, r
 |---|---|
 | Full 100 remains locked at 90% | The meter must contain 20 qualifying answers. Skips do not fill that window. |
 | A right-looking key is marked wrong | Check context and every modifier. Physical letters use key position. Compare the on-screen key. |
+| Keys Mastered went up after an update | Expected once: progress saved under a shared key is credited to every action that shared it. Nothing was removed. |
 | Progress disappeared or is not retained | Check browser profile/origin, private browsing and storage restrictions. Storage failures are silently ignored by the app. |
 | No sound | Toggle Sound on, interact with the page, and check browser/device audio permissions and volume. |
 | Missing icon | Keep the `assets` directory next to the HTML file. Failed icons fall back to an emoji. |
@@ -141,8 +144,9 @@ Select **Reset all progress** and read the confirmation. Confirming clears XP, r
 
 ### How to maintain it
 
-The app's markup, styles, binding data and JavaScript live in `index.html`; images live in `assets`. There is no package manager, compiled build or committed test suite. Preview changes in a browser and check Train's correct/wrong/skip behaviour, the 20-answer unlock, search/category filtering, saved progress after reload, reset confirmation and touch modifiers. Update this manual and [Releases](RELEASES.md) in the same commit as every code change; see [AGENTS.md](../AGENTS.md). No manual-generation command is included.
+The app's markup, styles, binding data and JavaScript live in `index.html`; images live in `assets`. There is no package manager or compiled build. A dependency-free test file set in `tests/` loads the page's own script into a small simulated page; run it with `node --test` from the repository root (Node 20 or newer). Every action in the data carries a permanent `id` (`hf-001` onward): never renumber, reuse or reorder ids, and give a new action the next unused number, because saved progress is stored under them. Preview changes in a browser as well and check Train's correct/wrong/skip behaviour, the 20-answer unlock, search/category filtering, saved progress after reload, reset confirmation and touch modifiers. Update this manual and [Releases](RELEASES.md) in the same commit as every code change; see [AGENTS.md](../AGENTS.md). No manual-generation command is included.
 
 ## Maintenance record
 
 - **October 5, 2026:** Created this manual from the current HTML and JavaScript. Verified tab controls, unlock criteria, score/stat definitions, local storage, reset and the running-drill behaviour across tabs.
+- **December 16, 2026 (all 93 actions can count):** Checked the report on the old code first: 93 drillable actions shared only 89 saved keys, so Keys Mastered could never reach 93. Every action now has a permanent id; saved progress moved to `hotkeyForge.v3`, with old `hotkeyForge.v2` progress carried over to every action that shared a key and the old data left in place. Verified by the `tests/` suite (all 93 count, four shared pairs separate, carry-over, old data untouched, reset) and the sections Keys Mastered, reset, troubleshooting and maintenance above.

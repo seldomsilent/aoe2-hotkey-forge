@@ -380,128 +380,130 @@ footer a:hover{color:var(--gold-bright)}
 /* ============================================================
    DATA — AoE II: DE hotkeys, tiered (basic 35 / advanced)
    ic: icon slug (assets/<slug>.png) or "e:<emoji>" for abstract actions
+   id: permanent id of the action (saved progress is stored under it). Never reuse, renumber or
+       reorder an id; a new action gets the next unused number.
    ============================================================ */
 const HOTKEYS = [
   /* ---------- BASIC · Navigation ---------- */
-  {a:"Select / cycle Town Centers",k:["H"],cat:"Navigation",ctx:"Anywhere",ic:"town-center",tier:"basic",drill:true,d:"Jumps to a Town Center; press again to cycle through the rest."},
-  {a:"Go to next idle Villager",k:["."],cat:"Navigation",ctx:"Anywhere",ic:"villager",tier:"basic",drill:true,d:"Finds a Villager doing nothing. Keep this number at zero."},
-  {a:"Go to next idle Military unit",k:[","],cat:"Navigation",ctx:"Anywhere",ic:"man-at-arms",tier:"basic",drill:true,d:"Cycles to soldiers standing around with no orders."},
-  {a:"Go to last notification / event",k:["Home"],cat:"Navigation",ctx:"Anywhere",ic:"e:🔔",tier:"basic",drill:true,d:"Snaps the camera to your latest alert — 'under attack', finished tech, and more."},
-  {a:"Center view on selection",k:["Space"],cat:"Navigation",ctx:"Selection active",ic:"e:🎯",tier:"basic",drill:true,d:"Re-centres the camera on whatever you currently have selected."},
-  {a:"Delete selected unit / building",k:["Delete"],cat:"Navigation",ctx:"Selection active",ic:"e:✖️",tier:"basic",drill:true,d:"Removes the selected object. Handy for deleting walls and trash units."},
+  {id:"hf-001",a:"Select / cycle Town Centers",k:["H"],cat:"Navigation",ctx:"Anywhere",ic:"town-center",tier:"basic",drill:true,d:"Jumps to a Town Center; press again to cycle through the rest."},
+  {id:"hf-002",a:"Go to next idle Villager",k:["."],cat:"Navigation",ctx:"Anywhere",ic:"villager",tier:"basic",drill:true,d:"Finds a Villager doing nothing. Keep this number at zero."},
+  {id:"hf-003",a:"Go to next idle Military unit",k:[","],cat:"Navigation",ctx:"Anywhere",ic:"man-at-arms",tier:"basic",drill:true,d:"Cycles to soldiers standing around with no orders."},
+  {id:"hf-004",a:"Go to last notification / event",k:["Home"],cat:"Navigation",ctx:"Anywhere",ic:"e:🔔",tier:"basic",drill:true,d:"Snaps the camera to your latest alert — 'under attack', finished tech, and more."},
+  {id:"hf-005",a:"Center view on selection",k:["Space"],cat:"Navigation",ctx:"Selection active",ic:"e:🎯",tier:"basic",drill:true,d:"Re-centres the camera on whatever you currently have selected."},
+  {id:"hf-006",a:"Delete selected unit / building",k:["Delete"],cat:"Navigation",ctx:"Selection active",ic:"e:✖️",tier:"basic",drill:true,d:"Removes the selected object. Handy for deleting walls and trash units."},
 
   /* ---------- BASIC · Town Center ---------- */
-  {a:"Train a Villager",k:["Q"],cat:"Town Center",ctx:"Town Center selected",ic:"villager",tier:"basic",drill:true,d:"Top-left of the TC card. The single most important button in the game."},
-  {a:"Research Loom",k:["A"],cat:"Town Center",ctx:"Town Center selected",ic:"loom",tier:"basic",drill:true,d:"+HP and armour for every Villager. A common scout-rush answer."},
-  {a:"Research Wheelbarrow / Hand Cart",k:["S"],cat:"Town Center",ctx:"Town Center selected",ic:"wheelbarrow",tier:"basic",drill:true,d:"Boosts Villager carry capacity and walk speed."},
-  {a:"Research Town Watch / Town Guard",k:["D"],cat:"Town Center",ctx:"Town Center selected",ic:"town-watch",tier:"basic",drill:true,d:"Building line-of-sight, then building HP."},
-  {a:"Advance to the next Age",k:["Z"],cat:"Town Center",ctx:"Town Center selected",ic:"feudal-age",tier:"basic",drill:true,d:"Feudal → Castle → Imperial. Time it well."},
+  {id:"hf-007",a:"Train a Villager",k:["Q"],cat:"Town Center",ctx:"Town Center selected",ic:"villager",tier:"basic",drill:true,d:"Top-left of the TC card. The single most important button in the game."},
+  {id:"hf-008",a:"Research Loom",k:["A"],cat:"Town Center",ctx:"Town Center selected",ic:"loom",tier:"basic",drill:true,d:"+HP and armour for every Villager. A common scout-rush answer."},
+  {id:"hf-009",a:"Research Wheelbarrow / Hand Cart",k:["S"],cat:"Town Center",ctx:"Town Center selected",ic:"wheelbarrow",tier:"basic",drill:true,d:"Boosts Villager carry capacity and walk speed."},
+  {id:"hf-010",a:"Research Town Watch / Town Guard",k:["D"],cat:"Town Center",ctx:"Town Center selected",ic:"town-watch",tier:"basic",drill:true,d:"Building line-of-sight, then building HP."},
+  {id:"hf-011",a:"Advance to the next Age",k:["Z"],cat:"Town Center",ctx:"Town Center selected",ic:"feudal-age",tier:"basic",drill:true,d:"Feudal → Castle → Imperial. Time it well."},
 
   /* ---------- BASIC · Economy ---------- */
-  {a:"Open Economic Buildings menu",k:["Q"],cat:"Economy",ctx:"Villager selected",ic:"house",tier:"basic",drill:true,d:"Houses, drop-off camps, farms, mill, market, dock…"},
-  {a:"Open Military Buildings menu",k:["W"],cat:"Economy",ctx:"Villager selected",ic:"barracks",tier:"basic",drill:true,d:"Barracks, archery range, stable, blacksmith, walls…"},
-  {a:"Repair",k:["E"],cat:"Economy",ctx:"Villager selected",ic:"e:🔧",tier:"basic",drill:true,d:"Send a Villager to repair a building, ship, or siege weapon."},
+  {id:"hf-012",a:"Open Economic Buildings menu",k:["Q"],cat:"Economy",ctx:"Villager selected",ic:"house",tier:"basic",drill:true,d:"Houses, drop-off camps, farms, mill, market, dock…"},
+  {id:"hf-013",a:"Open Military Buildings menu",k:["W"],cat:"Economy",ctx:"Villager selected",ic:"barracks",tier:"basic",drill:true,d:"Barracks, archery range, stable, blacksmith, walls…"},
+  {id:"hf-014",a:"Repair",k:["E"],cat:"Economy",ctx:"Villager selected",ic:"e:🔧",tier:"basic",drill:true,d:"Send a Villager to repair a building, ship, or siege weapon."},
 
   /* ---------- BASIC · Military (stances & commands) ---------- */
-  {a:"Patrol",k:["Q"],cat:"Military",ctx:"Units selected",ic:"e:🚩",tier:"basic",drill:true,d:"Move to a point and attack anything met along the way. Keeps formation."},
-  {a:"Guard",k:["W"],cat:"Military",ctx:"Units selected",ic:"e:🛡️",tier:"basic",drill:true,d:"Protect a chosen unit or building."},
-  {a:"Follow",k:["E"],cat:"Military",ctx:"Units selected",ic:"e:👣",tier:"basic",drill:true,d:"Follow the targeted unit around the map."},
-  {a:"Attack-Move",k:["R"],cat:"Military",ctx:"Units selected",ic:"e:⚔️",tier:"basic",drill:true,d:"Advance and engage everything in range. The team-fight button."},
-  {a:"Aggressive Stance",k:["A"],cat:"Military",ctx:"Units selected",ic:"e:😡",tier:"basic",drill:true,d:"Chase and attack enemies freely."},
-  {a:"Defensive Stance",k:["S"],cat:"Military",ctx:"Units selected",ic:"e:🔰",tier:"basic",drill:true,d:"Attack nearby enemies, then return to position."},
-  {a:"Stand Ground",k:["D"],cat:"Military",ctx:"Units selected",ic:"e:⛰️",tier:"basic",drill:true,d:"Hold position — do not chase. Essential for mangonel lines."},
-  {a:"No-Attack Stance",k:["F"],cat:"Military",ctx:"Units selected",ic:"e:✋",tier:"basic",drill:true,d:"Never auto-attack. Pure manual micro control."},
+  {id:"hf-015",a:"Patrol",k:["Q"],cat:"Military",ctx:"Units selected",ic:"e:🚩",tier:"basic",drill:true,d:"Move to a point and attack anything met along the way. Keeps formation."},
+  {id:"hf-016",a:"Guard",k:["W"],cat:"Military",ctx:"Units selected",ic:"e:🛡️",tier:"basic",drill:true,d:"Protect a chosen unit or building."},
+  {id:"hf-017",a:"Follow",k:["E"],cat:"Military",ctx:"Units selected",ic:"e:👣",tier:"basic",drill:true,d:"Follow the targeted unit around the map."},
+  {id:"hf-018",a:"Attack-Move",k:["R"],cat:"Military",ctx:"Units selected",ic:"e:⚔️",tier:"basic",drill:true,d:"Advance and engage everything in range. The team-fight button."},
+  {id:"hf-019",a:"Aggressive Stance",k:["A"],cat:"Military",ctx:"Units selected",ic:"e:😡",tier:"basic",drill:true,d:"Chase and attack enemies freely."},
+  {id:"hf-020",a:"Defensive Stance",k:["S"],cat:"Military",ctx:"Units selected",ic:"e:🔰",tier:"basic",drill:true,d:"Attack nearby enemies, then return to position."},
+  {id:"hf-021",a:"Stand Ground",k:["D"],cat:"Military",ctx:"Units selected",ic:"e:⛰️",tier:"basic",drill:true,d:"Hold position — do not chase. Essential for mangonel lines."},
+  {id:"hf-022",a:"No-Attack Stance",k:["F"],cat:"Military",ctx:"Units selected",ic:"e:✋",tier:"basic",drill:true,d:"Never auto-attack. Pure manual micro control."},
 
   /* ---------- BASIC · Selection ---------- */
-  {a:"Select all Town Centers",k:["Ctrl","Shift","H"],cat:"Selection",ctx:"Anywhere",ic:"town-center",tier:"basic",drill:true,d:"Grab every TC at once and queue Villagers across your whole economy."},
-  {a:"Select Barracks",k:["Ctrl","B"],cat:"Selection",ctx:"Anywhere",ic:"barracks",tier:"basic",drill:true,d:"Jump to and select a Barracks."},
-  {a:"Select Archery Range",k:["Ctrl","A"],cat:"Selection",ctx:"Anywhere",ic:"archery-range",tier:"basic",drill:true,d:"Jump to and select an Archery Range."},
-  {a:"Select Stable",k:["Ctrl","L"],cat:"Selection",ctx:"Anywhere",ic:"stable",tier:"basic",drill:true,d:"Jump to and select a Stable."},
-  {a:"Assign Control Group 1",k:["Ctrl","1"],cat:"Selection",ctx:"Selection active",ic:"e:1️⃣",tier:"basic",drill:true,d:"Bind the current selection to group 1. Works for 1–0."},
-  {a:"Recall Control Group 1",k:["1"],cat:"Selection",ctx:"Anywhere",ic:"e:🔢",tier:"basic",drill:true,d:"Re-select group 1. Double-tap to centre the camera on it."},
+  {id:"hf-023",a:"Select all Town Centers",k:["Ctrl","Shift","H"],cat:"Selection",ctx:"Anywhere",ic:"town-center",tier:"basic",drill:true,d:"Grab every TC at once and queue Villagers across your whole economy."},
+  {id:"hf-024",a:"Select Barracks",k:["Ctrl","B"],cat:"Selection",ctx:"Anywhere",ic:"barracks",tier:"basic",drill:true,d:"Jump to and select a Barracks."},
+  {id:"hf-025",a:"Select Archery Range",k:["Ctrl","A"],cat:"Selection",ctx:"Anywhere",ic:"archery-range",tier:"basic",drill:true,d:"Jump to and select an Archery Range."},
+  {id:"hf-026",a:"Select Stable",k:["Ctrl","L"],cat:"Selection",ctx:"Anywhere",ic:"stable",tier:"basic",drill:true,d:"Jump to and select a Stable."},
+  {id:"hf-027",a:"Assign Control Group 1",k:["Ctrl","1"],cat:"Selection",ctx:"Selection active",ic:"e:1️⃣",tier:"basic",drill:true,d:"Bind the current selection to group 1. Works for 1–0."},
+  {id:"hf-028",a:"Recall Control Group 1",k:["1"],cat:"Selection",ctx:"Anywhere",ic:"e:🔢",tier:"basic",drill:true,d:"Re-select group 1. Double-tap to centre the camera on it."},
 
   /* ---------- BASIC · Camera & UI (reference) ---------- */
-  {a:"Zoom in",k:["Ctrl","="],cat:"Camera & UI",ctx:"Anywhere",ic:"e:🔍",tier:"basic",drill:false,d:"Tighten the camera toward the action."},
-  {a:"Zoom out",k:["Ctrl","-"],cat:"Camera & UI",ctx:"Anywhere",ic:"e:🔭",tier:"basic",drill:false,d:"Pull the camera back for a wider view."},
-  {a:"Reset zoom",k:["Ctrl","Backspace"],cat:"Camera & UI",ctx:"Anywhere",ic:"e:🔄",tier:"basic",drill:false,d:"Return to the default zoom level."},
-  {a:"Pause (single-player)",k:["F3"],cat:"Camera & UI",ctx:"Anywhere",ic:"e:⏸️",tier:"basic",drill:false,d:"Freeze the game in single-player."},
-  {a:"Toggle clock / score panel",k:["F11"],cat:"Camera & UI",ctx:"Anywhere",ic:"e:⏱️",tier:"basic",drill:false,d:"Show match time and the score overlay."},
-  {a:"Scroll the camera",k:["Arrows"],cat:"Camera & UI",ctx:"Anywhere",ic:"e:🧭",tier:"basic",drill:false,d:"Pan around the map with the arrow keys."},
-  {a:"Add to selection",k:["Shift","Click"],cat:"Camera & UI",ctx:"Mouse",ic:"e:🖱️",tier:"basic",drill:false,d:"Shift-click units or buildings to add them to your current selection."},
+  {id:"hf-029",a:"Zoom in",k:["Ctrl","="],cat:"Camera & UI",ctx:"Anywhere",ic:"e:🔍",tier:"basic",drill:false,d:"Tighten the camera toward the action."},
+  {id:"hf-030",a:"Zoom out",k:["Ctrl","-"],cat:"Camera & UI",ctx:"Anywhere",ic:"e:🔭",tier:"basic",drill:false,d:"Pull the camera back for a wider view."},
+  {id:"hf-031",a:"Reset zoom",k:["Ctrl","Backspace"],cat:"Camera & UI",ctx:"Anywhere",ic:"e:🔄",tier:"basic",drill:false,d:"Return to the default zoom level."},
+  {id:"hf-032",a:"Pause (single-player)",k:["F3"],cat:"Camera & UI",ctx:"Anywhere",ic:"e:⏸️",tier:"basic",drill:false,d:"Freeze the game in single-player."},
+  {id:"hf-033",a:"Toggle clock / score panel",k:["F11"],cat:"Camera & UI",ctx:"Anywhere",ic:"e:⏱️",tier:"basic",drill:false,d:"Show match time and the score overlay."},
+  {id:"hf-034",a:"Scroll the camera",k:["Arrows"],cat:"Camera & UI",ctx:"Anywhere",ic:"e:🧭",tier:"basic",drill:false,d:"Pan around the map with the arrow keys."},
+  {id:"hf-035",a:"Add to selection",k:["Shift","Click"],cat:"Camera & UI",ctx:"Mouse",ic:"e:🖱️",tier:"basic",drill:false,d:"Shift-click units or buildings to add them to your current selection."},
 
   /* ====================================================== */
   /* ADVANCED · Unit Production (Grid layout — building cards) */
-  {a:"Train Militia / Man-at-Arms",k:["Q"],cat:"Unit Production",ctx:"Barracks selected",ic:"man-at-arms",tier:"adv",drill:true,d:"Top-left of the Barracks card."},
-  {a:"Train Spearman",k:["W"],cat:"Unit Production",ctx:"Barracks selected",ic:"spearman",tier:"adv",drill:true,d:"Cheap counter to cavalry."},
-  {a:"Train Eagle Scout",k:["E"],cat:"Unit Production",ctx:"Barracks selected",ic:"eagle-scout",tier:"adv",drill:true,d:"Fast raiding infantry (civ-dependent)."},
-  {a:"Train Archer",k:["Q"],cat:"Unit Production",ctx:"Archery Range selected",ic:"archer",tier:"adv",drill:true,d:"Top-left of the Archery Range card."},
-  {a:"Train Skirmisher",k:["W"],cat:"Unit Production",ctx:"Archery Range selected",ic:"skirmisher",tier:"adv",drill:true,d:"Counters enemy archers cheaply."},
-  {a:"Train Cavalry Archer",k:["E"],cat:"Unit Production",ctx:"Archery Range selected",ic:"cavalry-archer",tier:"adv",drill:true,d:"Mobile ranged cavalry."},
-  {a:"Train Hand Cannoneer",k:["R"],cat:"Unit Production",ctx:"Archery Range selected",ic:"hand-cannoneer",tier:"adv",drill:true,d:"Imperial gunpowder infantry."},
-  {a:"Train Scout Cavalry",k:["Q"],cat:"Unit Production",ctx:"Stable selected",ic:"scout-cavalry",tier:"adv",drill:true,d:"Top-left of the Stable card."},
-  {a:"Train Knight",k:["W"],cat:"Unit Production",ctx:"Stable selected",ic:"knight",tier:"adv",drill:true,d:"The classic heavy cavalry line."},
-  {a:"Train Camel Rider",k:["E"],cat:"Unit Production",ctx:"Stable selected",ic:"camel",tier:"adv",drill:true,d:"Anti-cavalry cavalry (civ-dependent)."},
-  {a:"Train Battle Elephant",k:["R"],cat:"Unit Production",ctx:"Stable selected",ic:"battle-elephant",tier:"adv",drill:true,d:"Slow, brutal heavy cavalry (civ-dependent)."},
-  {a:"Train Battering Ram",k:["Q"],cat:"Unit Production",ctx:"Siege Workshop selected",ic:"battering-ram",tier:"adv",drill:true,d:"Top-left of the Siege Workshop card."},
-  {a:"Train Mangonel",k:["W"],cat:"Unit Production",ctx:"Siege Workshop selected",ic:"mangonel",tier:"adv",drill:true,d:"Area-of-effect siege. Mind your own units."},
-  {a:"Train Scorpion",k:["E"],cat:"Unit Production",ctx:"Siege Workshop selected",ic:"scorpion",tier:"adv",drill:true,d:"Bolt-firing anti-infantry siege."},
-  {a:"Train Monk",k:["Q"],cat:"Unit Production",ctx:"Monastery selected",ic:"monk",tier:"adv",drill:true,d:"Convert enemies and heal your army."},
-  {a:"Train Petard",k:["Q"],cat:"Unit Production",ctx:"Castle selected",ic:"petard",tier:"adv",drill:true,d:"Suicidal demolition infantry — melts buildings."},
-  {a:"Train Trebuchet",k:["W"],cat:"Unit Production",ctx:"Castle selected",ic:"trebuchet",tier:"adv",drill:true,d:"Long-range siege for cracking bases."},
-  {a:"Train Fishing Ship",k:["Q"],cat:"Unit Production",ctx:"Dock selected",ic:"fishing-ship",tier:"adv",drill:true,d:"Harvests fish and shore food."},
-  {a:"Train Galley",k:["W"],cat:"Unit Production",ctx:"Dock selected",ic:"galley",tier:"adv",drill:true,d:"The core warship line."},
-  {a:"Train Transport Ship",k:["E"],cat:"Unit Production",ctx:"Dock selected",ic:"transport-ship",tier:"adv",drill:true,d:"Ferry land units across water."},
-  {a:"Train Trade Cart",k:["Q"],cat:"Unit Production",ctx:"Market selected",ic:"trade-cart",tier:"adv",drill:true,d:"Generate gold by trading with allies / markets."},
+  {id:"hf-036",a:"Train Militia / Man-at-Arms",k:["Q"],cat:"Unit Production",ctx:"Barracks selected",ic:"man-at-arms",tier:"adv",drill:true,d:"Top-left of the Barracks card."},
+  {id:"hf-037",a:"Train Spearman",k:["W"],cat:"Unit Production",ctx:"Barracks selected",ic:"spearman",tier:"adv",drill:true,d:"Cheap counter to cavalry."},
+  {id:"hf-038",a:"Train Eagle Scout",k:["E"],cat:"Unit Production",ctx:"Barracks selected",ic:"eagle-scout",tier:"adv",drill:true,d:"Fast raiding infantry (civ-dependent)."},
+  {id:"hf-039",a:"Train Archer",k:["Q"],cat:"Unit Production",ctx:"Archery Range selected",ic:"archer",tier:"adv",drill:true,d:"Top-left of the Archery Range card."},
+  {id:"hf-040",a:"Train Skirmisher",k:["W"],cat:"Unit Production",ctx:"Archery Range selected",ic:"skirmisher",tier:"adv",drill:true,d:"Counters enemy archers cheaply."},
+  {id:"hf-041",a:"Train Cavalry Archer",k:["E"],cat:"Unit Production",ctx:"Archery Range selected",ic:"cavalry-archer",tier:"adv",drill:true,d:"Mobile ranged cavalry."},
+  {id:"hf-042",a:"Train Hand Cannoneer",k:["R"],cat:"Unit Production",ctx:"Archery Range selected",ic:"hand-cannoneer",tier:"adv",drill:true,d:"Imperial gunpowder infantry."},
+  {id:"hf-043",a:"Train Scout Cavalry",k:["Q"],cat:"Unit Production",ctx:"Stable selected",ic:"scout-cavalry",tier:"adv",drill:true,d:"Top-left of the Stable card."},
+  {id:"hf-044",a:"Train Knight",k:["W"],cat:"Unit Production",ctx:"Stable selected",ic:"knight",tier:"adv",drill:true,d:"The classic heavy cavalry line."},
+  {id:"hf-045",a:"Train Camel Rider",k:["E"],cat:"Unit Production",ctx:"Stable selected",ic:"camel",tier:"adv",drill:true,d:"Anti-cavalry cavalry (civ-dependent)."},
+  {id:"hf-046",a:"Train Battle Elephant",k:["R"],cat:"Unit Production",ctx:"Stable selected",ic:"battle-elephant",tier:"adv",drill:true,d:"Slow, brutal heavy cavalry (civ-dependent)."},
+  {id:"hf-047",a:"Train Battering Ram",k:["Q"],cat:"Unit Production",ctx:"Siege Workshop selected",ic:"battering-ram",tier:"adv",drill:true,d:"Top-left of the Siege Workshop card."},
+  {id:"hf-048",a:"Train Mangonel",k:["W"],cat:"Unit Production",ctx:"Siege Workshop selected",ic:"mangonel",tier:"adv",drill:true,d:"Area-of-effect siege. Mind your own units."},
+  {id:"hf-049",a:"Train Scorpion",k:["E"],cat:"Unit Production",ctx:"Siege Workshop selected",ic:"scorpion",tier:"adv",drill:true,d:"Bolt-firing anti-infantry siege."},
+  {id:"hf-050",a:"Train Monk",k:["Q"],cat:"Unit Production",ctx:"Monastery selected",ic:"monk",tier:"adv",drill:true,d:"Convert enemies and heal your army."},
+  {id:"hf-051",a:"Train Petard",k:["Q"],cat:"Unit Production",ctx:"Castle selected",ic:"petard",tier:"adv",drill:true,d:"Suicidal demolition infantry — melts buildings."},
+  {id:"hf-052",a:"Train Trebuchet",k:["W"],cat:"Unit Production",ctx:"Castle selected",ic:"trebuchet",tier:"adv",drill:true,d:"Long-range siege for cracking bases."},
+  {id:"hf-053",a:"Train Fishing Ship",k:["Q"],cat:"Unit Production",ctx:"Dock selected",ic:"fishing-ship",tier:"adv",drill:true,d:"Harvests fish and shore food."},
+  {id:"hf-054",a:"Train Galley",k:["W"],cat:"Unit Production",ctx:"Dock selected",ic:"galley",tier:"adv",drill:true,d:"The core warship line."},
+  {id:"hf-055",a:"Train Transport Ship",k:["E"],cat:"Unit Production",ctx:"Dock selected",ic:"transport-ship",tier:"adv",drill:true,d:"Ferry land units across water."},
+  {id:"hf-056",a:"Train Trade Cart",k:["Q"],cat:"Unit Production",ctx:"Market selected",ic:"trade-cart",tier:"adv",drill:true,d:"Generate gold by trading with allies / markets."},
 
   /* ADVANCED · Upgrades & Techs */
-  {a:"Research Horse Collar",k:["Q"],cat:"Upgrades & Techs",ctx:"Mill selected",ic:"horse-collar",tier:"adv",drill:true,d:"+Farm food. First farm upgrade."},
-  {a:"Research Heavy Plow",k:["W"],cat:"Upgrades & Techs",ctx:"Mill selected",ic:"heavy-plow",tier:"adv",drill:true,d:"+Farm food and a small carry bonus."},
-  {a:"Research Double-Bit Axe",k:["Q"],cat:"Upgrades & Techs",ctx:"Lumber Camp selected",ic:"double-bit-axe",tier:"adv",drill:true,d:"+Wood gathering rate."},
-  {a:"Research Bow Saw",k:["W"],cat:"Upgrades & Techs",ctx:"Lumber Camp selected",ic:"bow-saw",tier:"adv",drill:true,d:"+Wood gathering rate (Castle Age)."},
-  {a:"Research Gold Mining",k:["Q"],cat:"Upgrades & Techs",ctx:"Mining Camp selected",ic:"gold-mining",tier:"adv",drill:true,d:"+Gold gathering rate."},
-  {a:"Research Stone Mining",k:["W"],cat:"Upgrades & Techs",ctx:"Mining Camp selected",ic:"stone-mining",tier:"adv",drill:true,d:"+Stone gathering rate."},
-  {a:"Research Forging",k:["Q"],cat:"Upgrades & Techs",ctx:"Blacksmith selected",ic:"forging",tier:"adv",drill:true,d:"+Melee attack for all units."},
-  {a:"Research Fletching",k:["A"],cat:"Upgrades & Techs",ctx:"Blacksmith selected",ic:"fletching",tier:"adv",drill:true,d:"+Ranged attack and range."},
-  {a:"Research Ballistics",k:["Q"],cat:"Upgrades & Techs",ctx:"University selected",ic:"ballistics",tier:"adv",drill:true,d:"Projectiles lead moving targets. Huge for archers."},
-  {a:"Research Bloodlines",k:["A"],cat:"Upgrades & Techs",ctx:"Stable selected",ic:"bloodlines",tier:"adv",drill:true,d:"+20 HP to all cavalry."},
-  {a:"Research Husbandry",k:["S"],cat:"Upgrades & Techs",ctx:"Stable selected",ic:"husbandry",tier:"adv",drill:true,d:"+Cavalry movement speed."},
-  {a:"Research Town Patrol",k:["F"],cat:"Upgrades & Techs",ctx:"Town Center selected",ic:"town-patrol",tier:"adv",drill:true,d:"+Building line-of-sight (Imperial)."},
-  {a:"Upgrade to Crossbowman",k:["A"],cat:"Upgrades & Techs",ctx:"Archery Range selected",ic:"crossbowman",tier:"adv",drill:true,d:"Upgrades your Archers in Castle Age."},
-  {a:"Upgrade to Pikeman",k:["A"],cat:"Upgrades & Techs",ctx:"Barracks selected",ic:"pikeman",tier:"adv",drill:true,d:"Upgrades Spearmen — strong vs cavalry."},
-  {a:"Upgrade to Cavalier",k:["A"],cat:"Upgrades & Techs",ctx:"Stable selected",ic:"cavalier",tier:"adv",drill:true,d:"Upgrades Knights in Imperial Age."},
+  {id:"hf-057",a:"Research Horse Collar",k:["Q"],cat:"Upgrades & Techs",ctx:"Mill selected",ic:"horse-collar",tier:"adv",drill:true,d:"+Farm food. First farm upgrade."},
+  {id:"hf-058",a:"Research Heavy Plow",k:["W"],cat:"Upgrades & Techs",ctx:"Mill selected",ic:"heavy-plow",tier:"adv",drill:true,d:"+Farm food and a small carry bonus."},
+  {id:"hf-059",a:"Research Double-Bit Axe",k:["Q"],cat:"Upgrades & Techs",ctx:"Lumber Camp selected",ic:"double-bit-axe",tier:"adv",drill:true,d:"+Wood gathering rate."},
+  {id:"hf-060",a:"Research Bow Saw",k:["W"],cat:"Upgrades & Techs",ctx:"Lumber Camp selected",ic:"bow-saw",tier:"adv",drill:true,d:"+Wood gathering rate (Castle Age)."},
+  {id:"hf-061",a:"Research Gold Mining",k:["Q"],cat:"Upgrades & Techs",ctx:"Mining Camp selected",ic:"gold-mining",tier:"adv",drill:true,d:"+Gold gathering rate."},
+  {id:"hf-062",a:"Research Stone Mining",k:["W"],cat:"Upgrades & Techs",ctx:"Mining Camp selected",ic:"stone-mining",tier:"adv",drill:true,d:"+Stone gathering rate."},
+  {id:"hf-063",a:"Research Forging",k:["Q"],cat:"Upgrades & Techs",ctx:"Blacksmith selected",ic:"forging",tier:"adv",drill:true,d:"+Melee attack for all units."},
+  {id:"hf-064",a:"Research Fletching",k:["A"],cat:"Upgrades & Techs",ctx:"Blacksmith selected",ic:"fletching",tier:"adv",drill:true,d:"+Ranged attack and range."},
+  {id:"hf-065",a:"Research Ballistics",k:["Q"],cat:"Upgrades & Techs",ctx:"University selected",ic:"ballistics",tier:"adv",drill:true,d:"Projectiles lead moving targets. Huge for archers."},
+  {id:"hf-066",a:"Research Bloodlines",k:["A"],cat:"Upgrades & Techs",ctx:"Stable selected",ic:"bloodlines",tier:"adv",drill:true,d:"+20 HP to all cavalry."},
+  {id:"hf-067",a:"Research Husbandry",k:["S"],cat:"Upgrades & Techs",ctx:"Stable selected",ic:"husbandry",tier:"adv",drill:true,d:"+Cavalry movement speed."},
+  {id:"hf-068",a:"Research Town Patrol",k:["F"],cat:"Upgrades & Techs",ctx:"Town Center selected",ic:"town-patrol",tier:"adv",drill:true,d:"+Building line-of-sight (Imperial)."},
+  {id:"hf-069",a:"Upgrade to Crossbowman",k:["A"],cat:"Upgrades & Techs",ctx:"Archery Range selected",ic:"crossbowman",tier:"adv",drill:true,d:"Upgrades your Archers in Castle Age."},
+  {id:"hf-070",a:"Upgrade to Pikeman",k:["A"],cat:"Upgrades & Techs",ctx:"Barracks selected",ic:"pikeman",tier:"adv",drill:true,d:"Upgrades Spearmen — strong vs cavalry."},
+  {id:"hf-071",a:"Upgrade to Cavalier",k:["A"],cat:"Upgrades & Techs",ctx:"Stable selected",ic:"cavalier",tier:"adv",drill:true,d:"Upgrades Knights in Imperial Age."},
 
   /* ADVANCED · Construction (Build menu — Grid layout) */
-  {a:"Build House",k:["Q"],cat:"Construction",ctx:"Economic build menu",ic:"house",tier:"adv",drill:true,d:"Raises your population cap."},
-  {a:"Build Mill",k:["W"],cat:"Construction",ctx:"Economic build menu",ic:"mill",tier:"adv",drill:true,d:"Food drop-off; enables farms."},
-  {a:"Build Lumber Camp",k:["E"],cat:"Construction",ctx:"Economic build menu",ic:"e:🪵",tier:"adv",drill:true,d:"Wood drop-off near trees."},
-  {a:"Build Mining Camp",k:["R"],cat:"Construction",ctx:"Economic build menu",ic:"e:⛏️",tier:"adv",drill:true,d:"Gold & stone drop-off near mines."},
-  {a:"Build Farm",k:["A"],cat:"Construction",ctx:"Economic build menu",ic:"farm",tier:"adv",drill:true,d:"Renewable food source."},
-  {a:"Build Dock",k:["S"],cat:"Construction",ctx:"Economic build menu",ic:"dock",tier:"adv",drill:true,d:"Build ships and fish."},
-  {a:"Build Market",k:["D"],cat:"Construction",ctx:"Economic build menu",ic:"market",tier:"adv",drill:true,d:"Trade and exchange resources."},
-  {a:"Build Barracks",k:["Q"],cat:"Construction",ctx:"Military build menu",ic:"barracks",tier:"adv",drill:true,d:"Trains infantry; first military building."},
-  {a:"Build Archery Range",k:["W"],cat:"Construction",ctx:"Military build menu",ic:"archery-range",tier:"adv",drill:true,d:"Trains archers (Feudal Age)."},
-  {a:"Build Stable",k:["E"],cat:"Construction",ctx:"Military build menu",ic:"stable",tier:"adv",drill:true,d:"Trains cavalry (Feudal Age)."},
-  {a:"Build Blacksmith",k:["R"],cat:"Construction",ctx:"Military build menu",ic:"blacksmith",tier:"adv",drill:true,d:"Researches weapon & armour upgrades."},
-  {a:"Build Siege Workshop",k:["A"],cat:"Construction",ctx:"Military build menu",ic:"siege-workshop",tier:"adv",drill:true,d:"Builds siege weapons (Castle Age)."},
-  {a:"Build Monastery",k:["S"],cat:"Construction",ctx:"Military build menu",ic:"monastery",tier:"adv",drill:true,d:"Trains and upgrades Monks."},
-  {a:"Build University",k:["D"],cat:"Construction",ctx:"Military build menu",ic:"university",tier:"adv",drill:true,d:"Defensive & economic research."},
-  {a:"Build Castle",k:["F"],cat:"Construction",ctx:"Military build menu",ic:"castle",tier:"adv",drill:true,d:"Unique units, Trebuchets, huge defence."},
-  {a:"Build Watch Tower",k:["G"],cat:"Construction",ctx:"Military build menu",ic:"watch-tower",tier:"adv",drill:true,d:"Defensive tower; garrison for arrows."},
-  {a:"Build Outpost",k:["Z"],cat:"Construction",ctx:"Military build menu",ic:"outpost",tier:"adv",drill:true,d:"Cheap vision on the map."},
-  {a:"Build Palisade Wall",k:["X"],cat:"Construction",ctx:"Military build menu",ic:"palisade",tier:"adv",drill:true,d:"Cheap early wall."},
-  {a:"Build Stone Wall",k:["C"],cat:"Construction",ctx:"Military build menu",ic:"stone-wall",tier:"adv",drill:true,d:"Durable defensive wall."},
-  {a:"Build Gate",k:["V"],cat:"Construction",ctx:"Military build menu",ic:"gate",tier:"adv",drill:true,d:"Let your units through your walls."},
-  {a:"Build Wonder",k:["B"],cat:"Construction",ctx:"Military build menu",ic:"wonder",tier:"adv",drill:true,d:"Trigger a Wonder victory."},
+  {id:"hf-072",a:"Build House",k:["Q"],cat:"Construction",ctx:"Economic build menu",ic:"house",tier:"adv",drill:true,d:"Raises your population cap."},
+  {id:"hf-073",a:"Build Mill",k:["W"],cat:"Construction",ctx:"Economic build menu",ic:"mill",tier:"adv",drill:true,d:"Food drop-off; enables farms."},
+  {id:"hf-074",a:"Build Lumber Camp",k:["E"],cat:"Construction",ctx:"Economic build menu",ic:"e:🪵",tier:"adv",drill:true,d:"Wood drop-off near trees."},
+  {id:"hf-075",a:"Build Mining Camp",k:["R"],cat:"Construction",ctx:"Economic build menu",ic:"e:⛏️",tier:"adv",drill:true,d:"Gold & stone drop-off near mines."},
+  {id:"hf-076",a:"Build Farm",k:["A"],cat:"Construction",ctx:"Economic build menu",ic:"farm",tier:"adv",drill:true,d:"Renewable food source."},
+  {id:"hf-077",a:"Build Dock",k:["S"],cat:"Construction",ctx:"Economic build menu",ic:"dock",tier:"adv",drill:true,d:"Build ships and fish."},
+  {id:"hf-078",a:"Build Market",k:["D"],cat:"Construction",ctx:"Economic build menu",ic:"market",tier:"adv",drill:true,d:"Trade and exchange resources."},
+  {id:"hf-079",a:"Build Barracks",k:["Q"],cat:"Construction",ctx:"Military build menu",ic:"barracks",tier:"adv",drill:true,d:"Trains infantry; first military building."},
+  {id:"hf-080",a:"Build Archery Range",k:["W"],cat:"Construction",ctx:"Military build menu",ic:"archery-range",tier:"adv",drill:true,d:"Trains archers (Feudal Age)."},
+  {id:"hf-081",a:"Build Stable",k:["E"],cat:"Construction",ctx:"Military build menu",ic:"stable",tier:"adv",drill:true,d:"Trains cavalry (Feudal Age)."},
+  {id:"hf-082",a:"Build Blacksmith",k:["R"],cat:"Construction",ctx:"Military build menu",ic:"blacksmith",tier:"adv",drill:true,d:"Researches weapon & armour upgrades."},
+  {id:"hf-083",a:"Build Siege Workshop",k:["A"],cat:"Construction",ctx:"Military build menu",ic:"siege-workshop",tier:"adv",drill:true,d:"Builds siege weapons (Castle Age)."},
+  {id:"hf-084",a:"Build Monastery",k:["S"],cat:"Construction",ctx:"Military build menu",ic:"monastery",tier:"adv",drill:true,d:"Trains and upgrades Monks."},
+  {id:"hf-085",a:"Build University",k:["D"],cat:"Construction",ctx:"Military build menu",ic:"university",tier:"adv",drill:true,d:"Defensive & economic research."},
+  {id:"hf-086",a:"Build Castle",k:["F"],cat:"Construction",ctx:"Military build menu",ic:"castle",tier:"adv",drill:true,d:"Unique units, Trebuchets, huge defence."},
+  {id:"hf-087",a:"Build Watch Tower",k:["G"],cat:"Construction",ctx:"Military build menu",ic:"watch-tower",tier:"adv",drill:true,d:"Defensive tower; garrison for arrows."},
+  {id:"hf-088",a:"Build Outpost",k:["Z"],cat:"Construction",ctx:"Military build menu",ic:"outpost",tier:"adv",drill:true,d:"Cheap vision on the map."},
+  {id:"hf-089",a:"Build Palisade Wall",k:["X"],cat:"Construction",ctx:"Military build menu",ic:"palisade",tier:"adv",drill:true,d:"Cheap early wall."},
+  {id:"hf-090",a:"Build Stone Wall",k:["C"],cat:"Construction",ctx:"Military build menu",ic:"stone-wall",tier:"adv",drill:true,d:"Durable defensive wall."},
+  {id:"hf-091",a:"Build Gate",k:["V"],cat:"Construction",ctx:"Military build menu",ic:"gate",tier:"adv",drill:true,d:"Let your units through your walls."},
+  {id:"hf-092",a:"Build Wonder",k:["B"],cat:"Construction",ctx:"Military build menu",ic:"wonder",tier:"adv",drill:true,d:"Trigger a Wonder victory."},
 
   /* ADVANCED · Selection & Control Groups */
-  {a:"Select all Barracks",k:["Ctrl","Shift","B"],cat:"Selection",ctx:"Anywhere",ic:"barracks",tier:"adv",drill:true,d:"Select every Barracks to mass-produce infantry."},
-  {a:"Select all Archery Ranges",k:["Ctrl","Shift","A"],cat:"Selection",ctx:"Anywhere",ic:"archery-range",tier:"adv",drill:true,d:"Select every Archery Range at once."},
-  {a:"Select all Stables",k:["Ctrl","Shift","L"],cat:"Selection",ctx:"Anywhere",ic:"stable",tier:"adv",drill:true,d:"Select every Stable at once."},
-  {a:"Assign Control Group 2",k:["Ctrl","2"],cat:"Selection",ctx:"Selection active",ic:"e:2️⃣",tier:"adv",drill:true,d:"Bind the selection to group 2."},
-  {a:"Recall Control Group 2",k:["2"],cat:"Selection",ctx:"Anywhere",ic:"e:🔢",tier:"adv",drill:true,d:"Re-select group 2."},
-  {a:"Assign Control Group 3",k:["Ctrl","3"],cat:"Selection",ctx:"Selection active",ic:"e:3️⃣",tier:"adv",drill:true,d:"Bind the selection to group 3."},
-  {a:"Recall Control Group 3",k:["3"],cat:"Selection",ctx:"Anywhere",ic:"e:🔢",tier:"adv",drill:true,d:"Re-select group 3."},
-  {a:"Assign Control Group 4",k:["Ctrl","4"],cat:"Selection",ctx:"Selection active",ic:"e:4️⃣",tier:"adv",drill:true,d:"Bind the selection to group 4."},
+  {id:"hf-093",a:"Select all Barracks",k:["Ctrl","Shift","B"],cat:"Selection",ctx:"Anywhere",ic:"barracks",tier:"adv",drill:true,d:"Select every Barracks to mass-produce infantry."},
+  {id:"hf-094",a:"Select all Archery Ranges",k:["Ctrl","Shift","A"],cat:"Selection",ctx:"Anywhere",ic:"archery-range",tier:"adv",drill:true,d:"Select every Archery Range at once."},
+  {id:"hf-095",a:"Select all Stables",k:["Ctrl","Shift","L"],cat:"Selection",ctx:"Anywhere",ic:"stable",tier:"adv",drill:true,d:"Select every Stable at once."},
+  {id:"hf-096",a:"Assign Control Group 2",k:["Ctrl","2"],cat:"Selection",ctx:"Selection active",ic:"e:2️⃣",tier:"adv",drill:true,d:"Bind the selection to group 2."},
+  {id:"hf-097",a:"Recall Control Group 2",k:["2"],cat:"Selection",ctx:"Anywhere",ic:"e:🔢",tier:"adv",drill:true,d:"Re-select group 2."},
+  {id:"hf-098",a:"Assign Control Group 3",k:["Ctrl","3"],cat:"Selection",ctx:"Selection active",ic:"e:3️⃣",tier:"adv",drill:true,d:"Bind the selection to group 3."},
+  {id:"hf-099",a:"Recall Control Group 3",k:["3"],cat:"Selection",ctx:"Anywhere",ic:"e:🔢",tier:"adv",drill:true,d:"Re-select group 3."},
+  {id:"hf-100",a:"Assign Control Group 4",k:["Ctrl","4"],cat:"Selection",ctx:"Selection active",ic:"e:4️⃣",tier:"adv",drill:true,d:"Bind the selection to group 4."},
 ];
 
 const CATS = ["Navigation","Town Center","Economy","Military","Selection","Camera & UI","Unit Production","Upgrades & Techs","Construction"];
@@ -518,16 +520,33 @@ const WINDOW = 20;      // basic-mastery rolling window
 const UNLOCK_PCT = 90;  // % needed over the window
 
 /* ============================================================ */
-const LS_KEY = "hotkeyForge.v2";
+const LS_KEY_V2 = "hotkeyForge.v2";   // old storage name: kept untouched, never rewritten
+const LS_KEY = "hotkeyForge.v3";      // current storage name: progress per action id
+const LEGACY_MASTERY_KEY = h => mainKeyOf(h)+'|'+h.cat+'|'+h.ctx; // how v2 recorded "mastered"
 const defaultState = () => ({
   xp:0, bestStreak:0, totalAttempts:0, totalCorrect:0, totalReactMs:0, reactCount:0,
   perCat:Object.fromEntries(CATS.map(c=>[c,{att:0,cor:0}])),
   mastered:{}, sound:true, basicHist:[], allUnlocked:false,
 });
 let S = load();
+function normalise(r){
+  const base=defaultState();
+  return {...base,...r, perCat:{...base.perCat,...r.perCat}, mastered:r.mastered||{}, basicHist:r.basicHist||[]};
+}
+// Old progress (v2) was keyed by main key + category + context, so actions that shared those
+// collided. Carry it over: every action that shared a mastered old key is now mastered by its own id.
+function migrateV2(old){
+  const s=normalise(old), legacy=old.mastered||{}, mastered={};
+  HOTKEYS.forEach(h=>{ if(h.drill && legacy[LEGACY_MASTERY_KEY(h)]) mastered[h.id]=true; });
+  s.mastered=mastered;
+  return s;
+}
 function load(){
   try{const r=JSON.parse(localStorage.getItem(LS_KEY));
-    if(r&&r.perCat){const base=defaultState(); return {...base,...r, perCat:{...base.perCat,...r.perCat}, mastered:r.mastered||{}, basicHist:r.basicHist||[]};}
+    if(r&&r.perCat) return normalise(r);
+  }catch(e){}
+  try{const o=JSON.parse(localStorage.getItem(LS_KEY_V2));   // read only: the v2 data stays where it is
+    if(o&&o.perCat){ const s=migrateV2(o); try{localStorage.setItem(LS_KEY, JSON.stringify(s));}catch(e){} return s; }
   }catch(e){}
   return defaultState();
 }
@@ -666,7 +685,7 @@ function registerResult(correct, rt, isSkip){
     sess.score += gain*(1+Math.min(sess.streak,12)*0.06);
     const beforeRank=currentRank().n;
     S.xp += gain;
-    S.mastered[mainKeyOf(active)+'|'+active.cat+'|'+active.ctx] = true;
+    S.mastered[active.id] = true;
     if(sess.streak>S.bestStreak) S.bestStreak=sess.streak;
     if(sess.streak>0 && sess.streak%5===0){ sfxStreak(sess.streak); shardBurst(14); }
     if(currentRank().n!==beforeRank){ onRankUp(currentRank().n); }
@@ -843,7 +862,7 @@ function renderStats(){
   $('tBest').textContent=S.bestStreak;
   $('tReact').textContent=avg!=null?avg+'ms':'—';
   const drillTotal=HOTKEYS.filter(h=>h.drill).length;
-  $('tMastered').textContent=Object.keys(S.mastered).length+'/'+drillTotal;
+  $('tMastered').textContent=HOTKEYS.filter(h=>h.drill && S.mastered[h.id]).length+'/'+drillTotal;
   if(nx){
     const span=nx.xp-r.xp, into=S.xp-r.xp, pct=Math.max(0,Math.min(100,Math.round(into/span*100)));
     $('xpFill').style.width=pct+'%'; $('xpNow').textContent=S.xp+' XP'; $('xpNext').textContent=nx.xp+' XP → '+nx.n;
