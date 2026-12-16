@@ -899,6 +899,14 @@ function renderStats(){
 }
 function resetAll(){
   if(!confirm("Reset all progress, ranks, unlocks and stats? This cannot be undone.")) return;
+  // end the drill: clear the card in play, its timer and the running state, and show the start screen
+  endQuestion(); running=false; active=null; answering=false; locked=false;
+  modToggle={Ctrl:false,Shift:false,Alt:false};
+  $('liveCard').style.display='none'; $('skipBtn').style.display='none';
+  $('hero').style.display=''; $('idleCta').style.display='';
+  $('fbLine').className='fb-line'; $('fbLine').textContent='';
+  $('revealKeys').className='reveal-keys'; $('revealKeys').innerHTML='';
+  refreshKbdHint();
   const snd=S.sound; S=defaultState(); S.sound=snd; save();
   sess={score:0,streak:0,att:0,cor:0,reactMs:0,reactN:0};
   scope='basic'; $('scopeAllBtn').classList.add('locked'); $('scopeAllBtn').innerHTML='🔒 Full 100';

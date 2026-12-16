@@ -1,5 +1,11 @@
 # Release notes
 
+## December 16, 2026 — Reset really resets a running drill
+
+*For everyone who practises in Hotkey Forge. Pull request: HF-FORGE-1.*
+
+Using Reset all progress while a drill was running used to leave the current card on screen and answerable, and answering it earned progress after the reset. Reset now ends the drill, clears the card and returns you to the start screen, and nothing answered afterwards counts. Cancelling the confirmation still leaves a running drill alone.
+
 ## December 16, 2026 — A skip counts once, and old timers can no longer replace your question
 
 *For everyone who practises in Hotkey Forge. Pull request: HF-FORGE-1.*

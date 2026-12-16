@@ -72,6 +72,7 @@ function loadPage({ storage = {}, random = () => 0 } = {}) {
     },
     // answer the card in play correctly
     answerRight() {
+      if (!t.active) { t.handleAnswer({ Ctrl: false, Shift: false, Alt: false, main: 'Q' }); return; } // nothing in play
       const e = t.parseExpected(t.active.k);
       t.handleAnswer({ Ctrl: e.Ctrl, Shift: e.Shift, Alt: e.Alt, main: e.main });
     },
