@@ -74,3 +74,19 @@ test('keys stay at least as tall as before and never grow past the old width', (
   assert.ok(px(key, 'height') >= 34);
   assert.strictEqual(px(key, 'max-width'), 30);
 });
+
+test('narrow screens: the header wraps and no longer hangs outside the screen', () => {
+  const m760 = block('max-width:760px');
+  const m600 = block('max-width:600px');
+  assert.match(rule(m760, 'header.bar'), /margin:0 0 8px/);
+  assert.match(rule(m600, 'header.bar'), /flex-wrap:wrap/);
+  assert.match(rule(m600, 'nav.tabs'), /flex:1 1 100%/);
+  assert.match(rule(m600, '.rankchip .lbl'), /white-space:nowrap/);
+  assert.match(rule(block('max-width:400px'), '.dedication'), /flex-wrap:wrap/);
+});
+
+test('the desktop header keeps its own spacing above 760px', () => {
+  const base = css.replace(/@media[^{]*\{[\s\S]*?\}\s*\}/g, '');
+  assert.match(base, /header\.bar\{[^}]*margin:0 -22px 8px/);
+  assert.match(base, /header\.bar\{[^}]*padding:14px 22px/);
+});

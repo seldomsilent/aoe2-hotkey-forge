@@ -210,6 +210,7 @@ footer a:hover{color:var(--gold-bright)}
 .shard{position:fixed;width:9px;height:9px;z-index:55;pointer-events:none;border-radius:2px}
 
 @media(max-width:760px){
+  header.bar{margin:0 0 8px}
   nav.tabs button{padding:8px 11px;font-size:12px}
   .brand small{display:none}
   .statstrip{grid-template-columns:repeat(3,1fr)}
@@ -223,8 +224,24 @@ footer a:hover{color:var(--gold-bright)}
   .toolbtn span.lbl{display:none}
   .mrow .name{width:110px}
 }
+@media(max-width:600px){
+  /* header: brand, sound and rank on one line, the tabs on a line of their own, so nothing is cut off */
+  header.bar{flex-wrap:wrap;gap:8px 10px;padding:10px 14px}
+  .brand{order:1}.spacer{order:2}#soundBtn{order:3}#rankChip{order:4}
+  nav.tabs{order:5;flex:1 1 100%;margin-left:0;justify-content:center}
+  .brand .sigil{width:32px;height:32px}
+  .brand h1{font-size:16px;width:min-content;line-height:1.05}
+  .rankchip{padding:5px 10px 5px 8px;gap:7px}
+  .rankchip .lbl{font-size:11.5px;white-space:nowrap}
+}
 @media(max-width:400px){
   .kbd .row{gap:2px}
+  header.bar{gap:8px 6px;padding:10px 10px}
+  .brand{gap:8px}
+  #soundBtn{padding:8px 9px}
+  .rankchip{padding:5px 8px 5px 6px;gap:5px}
+  .rankchip .ico{font-size:15px}
+  .dedication{max-width:100%;flex-wrap:wrap;justify-content:center;gap:4px 7px;padding:8px 12px;font-size:12px;letter-spacing:.2px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.05ms!important}}
 </style>
